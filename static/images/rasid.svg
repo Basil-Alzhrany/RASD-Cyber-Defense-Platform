@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260">
+<defs>
+<linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#54FFD0"/>
+<stop offset="1" stop-color="#009966"/>
+</linearGradient>
+</defs>
+
+<path d="M120 10 L220 48 V124 Q220 201 120 250
+Q20 201 20 124 V48 Z"
+fill="#051E19" stroke="url(#green)" stroke-width="5"/>
+
+<path d="M120 23 L207 57 V124 Q207 191 120 235
+Q33 191 33 124 V57 Z"
+fill="none" stroke="#167B59" stroke-width="1.5"/>
+
+<g stroke="url(#green)" stroke-linecap="round" fill="none">
+<path d="M120 126 L120 71" stroke-width="7"/>
+<g stroke-width="5">
+<path d="M120 75 Q96 47 70 73"/>
+<path d="M120 75 Q144 47 170 73"/>
+<path d="M120 75 Q89 66 66 96"/>
+<path d="M120 75 Q151 66 174 96"/>
+<path d="M120 75 Q100 78 90 106"/>
+<path d="M120 75 Q140 78 150 106"/>
+<path d="M120 75 Q113 54 120 39"/>
+</g>
+</g>
+
+<g fill="#D9FFF0">
+<path d="M54 108 Q94 159 176 181
+L173 189 Q82 166 54 108Z"/>
+<path d="M186 108 Q146 159 64 181
+L67 189 Q158 166 186 108Z"/>
+</g>
+
+<g stroke="#29EBA3" stroke-width="6"
+stroke-linecap="round">
+<path d="M164 171 L158 193 M76 171 L82 193"/>
+<path d="M168 183 L183 189 M72 183 L57 189"/>
+</g>
+
+<circle cx="120" cy="207" r="4" fill="#29EBA3"/>
+</svg>

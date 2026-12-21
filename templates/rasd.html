@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RASD | رصد — Enterprise Cyber Defense Platform</title>
+<meta name="theme-color" content="#070D0F">
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='rasd-logo.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='rasd.css') }}">
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <img src="{{ url_for('static', filename='rasd-logo.svg') }}" alt="" width="48" height="56">
+    <div><b>RASD | <span lang="ar">رَصْد</span></b><small data-t="tag"></small></div>
+  </div>
+  <nav id="nav"></nav>
+</aside>
+<div class="shell">
+  <div class="print-head"><img src="{{ url_for('static', filename='rasd-logo.svg') }}" alt="" width="56" height="65"><b>RASD | <span lang="ar">رَصْد</span></b><span>Enterprise Cyber Defense Platform</span></div>
+  <header>
+    <h1 id="title"></h1>
+    <span id="mode" class="pill"></span>
+    <button id="reload" data-t="reload"></button>
+    <button id="lang"></button>
+  </header>
+  <div id="notice" role="status"></div>
+  <main id="view" tabindex="-1"></main>
+</div>
+<noscript>RASD requires JavaScript.</noscript>
+<script src="{{ url_for('static', filename='rasd.js') }}" defer></script>
+</body>
+</html>

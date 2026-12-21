@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>راصد | RASID</title>
+    <link rel="icon" href="/static/images/rasid.svg">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <img id="logo" src="/static/images/rasid.svg"
+             alt="RASID" width="75">
+        <div>
+            <h1>راصد | RASID</h1>
+            <p data-en="Cybersecurity Monitoring Platform">
+                منصة المراقبة السيبرانية
+            </p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <span id="status">جاري الاتصال...</span>
+        <button id="language">EN</button>
+    </div>
+</header>
+
+<main class="dashboard">
+
+    <div class="heading">
+        <h2 data-en="Security Overview">
+            نظرة عامة على أمن الشبكة
+        </h2>
+        <span id="clock"></span>
+    </div>
+
+    <section class="cards">
+
+        <div class="card danger">
+            <p data-en="Total Alerts">إجمالي التنبيهات</p>
+            <h2 id="total">—</h2>
+        </div>
+
+        <div class="card warning">
+            <p data-en="High Severity">تنبيهات عالية الخطورة</p>
+            <h2 id="high">—</h2>
+        </div>
+
+        <div class="card">
+            <p data-en="Source IPs">عناوين المصادر</p>
+            <h2 id="sources">—</h2>
+        </div>
+
+        <div class="card">
+            <p data-en="Target IPs">عناوين الأهداف</p>
+            <h2 id="targets">—</h2>
+        </div>
+
+    </section>
+
+    <section class="charts">
+
+        <div class="panel">
+            <h3 data-en="Security Activity">
+                النشاط الأمني
+            </h3>
+            <canvas id="activityChart"></canvas>
+        </div>
+
+        <div class="panel">
+            <h3 data-en="Protocol Distribution">
+                توزيع البروتوكولات
+            </h3>
+            <canvas id="protocolChart"></canvas>
+        </div>
+
+    </section>
+
+    <section class="panel alerts">
+        <div class="panel-header">
+            <h3 data-en="Live Security Alerts">
+                التنبيهات الأمنية المباشرة
+            </h3>
+            <span id="lastUpdate"></span>
+        </div>
+
+        <p class="note" data-en="Based on the latest 2,000 events">
+            بناءً على آخر 2000 حدث مسجّل
+        </p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-en="Time">الوقت</th>
+                        <th data-en="Source">المصدر</th>
+                        <th data-en="Destination">الهدف</th>
+                        <th data-en="Protocol">البروتوكول</th>
+                        <th data-en="Alert">التنبيه</th>
+                        <th data-en="Severity">الخطورة</th>
+                    </tr>
+                </thead>
+                <tbody id="alertTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    RASID • Network Security Monitoring
+</footer>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

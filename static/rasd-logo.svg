@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 74" role="img" aria-label="RASD">
+<defs>
+<linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14352e"/><stop offset="1" stop-color="#070D0F"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8fff2"/><stop offset=".4" stop-color="#00E5C3"/><stop offset="1" stop-color="#00c2a5"/></linearGradient>
+<filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.8"/></filter>
+</defs>
+<path d="M32 2L60 12V35C60 52 47 64 32 72C17 64 4 52 4 35V12Z" fill="none" stroke="#00E5C3" stroke-width="2.4" filter="url(#g)"/>
+<path d="M32 2L60 12V35C60 52 47 64 32 72C17 64 4 52 4 35V12Z" fill="url(#f)" stroke="url(#m)" stroke-width="1.8"/>
+<path d="M32 6L56.5 14.800V35C56.500 49.500 45.500 60.500 32 68C18.500 60.500 7.500 49.500 7.500 35V14.800Z" fill="none" stroke="#008F78" stroke-width=".7"/>
+<g fill="none" stroke="#00E5C3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M32 18V54M32 23C27 16 21 16 17 22M32 23C37 16 43 16 47 22M32 26C25 21 19 24 15.500 30M32 26C39 21 45 24 48.500 30M32 28C27 28 25 31 23.500 34M32 28C37 28 39 31 40.500 34"/>
+<path d="M16 39L21 43H43L48 39M16 54L21 49H43L48 54"/>
+</g>
+<g fill="#00E5C3"><circle cx="16" cy="39" r="2"/><circle cx="48" cy="39" r="2"/><circle cx="16" cy="54" r="2"/><circle cx="48" cy="54" r="2"/><circle cx="32" cy="57" r="2"/></g>
+</svg>
