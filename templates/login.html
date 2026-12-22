@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رصد | تسجيل الدخول</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:grid;
+ place-items:center;
+ font-family:Tahoma,Arial,sans-serif;
+ background:radial-gradient(ellipse at top,#06483b,#020e13 75%);
+ color:#fff;
+ padding:20px;
+}
+.card{
+ width:min(420px,100%);
+ padding:40px;
+ background:#061e20;
+ border:1px solid #18765f;
+ border-radius:22px;
+ box-shadow:0 20px 70px #0007;
+}
+.brand{text-align:center}
+.brand img{width:85px;height:85px}
+h1{font-size:30px;margin:12px 0;color:#35efbd}
+.subtitle{color:#b3ccc5;font-size:13px}
+.line{
+ height:2px;
+ background:linear-gradient(90deg,transparent,#d4b260,transparent);
+ margin:26px 0;
+}
+h2{text-align:center;font-size:21px}
+label{
+ display:block;
+ margin:18px 0 8px;
+ font-size:14px;
+}
+input{
+ width:100%;
+ padding:14px;
+ background:#031417;
+ color:#fff;
+ border:1px solid #30685e;
+ border-radius:9px;
+ font-size:16px;
+ direction:ltr;
+}
+input:focus{
+ outline:2px solid #26dfac;
+}
+button{
+ width:100%;
+ margin-top:24px;
+ padding:14px;
+ background:#26dfac;
+ color:#022c24;
+ border:0;
+ border-radius:9px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#62f5ce}
+.error{
+ background:#421b21;
+ border:1px solid #fa6767;
+ padding:12px;
+ border-radius:8px;
+ color:#ffbaba;
+ text-align:center;
+}
+footer{
+ text-align:center;
+ font-size:12px;
+ color:#d4b260;
+ margin-top:25px;
+}
+
+.recover {
+ display:block;
+ text-align:center;
+ margin-top:18px;
+ color:#d4b260;
+ font-size:14px;
+}
+.notice {
+ color:#b3ccc5;
+ font-size:13px;
+ line-height:1.6;
+ text-align:center;
+}
+.success {
+ color:#35efbd;
+ text-align:center;
+}
+@media(max-height:760px){
+ .card{padding:22px}
+ .brand img{width:64px;height:64px}
+ .line{margin:14px 0}
+ label{margin-top:12px}
+}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="brand">
+<img src="/static/rasd-logo.svg" alt="RASD">
+<h1>رصد | RASD</h1>
+<div class="subtitle">منصة الدفاع السيبراني المؤسسي</div>
+</div>
+<div class="line"></div>
+
+<h2>تسجيل الدخول</h2>
+{% if session.pop('password_reset_done', False) %}
+<p class="success">تم تغيير كلمة المرور بنجاح.</p>
+{% endif %}
+
+
+{% if error %}
+<div class="error" role="alert">{{ error }}</div>
+{% endif %}
+
+<form method="post" action="/login">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+<label for="username">اسم المستخدم</label>
+<input id="username" name="username"
+ autocomplete="username" maxlength="100" required>
+
+<label for="password">كلمة المرور</label>
+<input id="password" type="password" name="password"
+ autocomplete="current-password" required>
+
+<button type="submit">تسجيل الدخول</button>
+
+</form>
+<a class="recover" href="/forgot-password">نسيت كلمة المرور؟</a>
+
+
+<footer>الدخول للمستخدمين المصرح لهم فقط</footer>
+</main>
+</body>
+</html>

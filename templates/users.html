@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رصد | إدارة المستخدمين</title>
+<style>
+* {box-sizing:border-box}
+body {
+    margin:0;
+    padding:24px;
+    font-family:Tahoma,Arial,sans-serif;
+    background:linear-gradient(135deg,#082824,#06131a);
+    color:#e5fff8;
+    min-height:100vh;
+}
+main {max-width:1200px;margin:auto}
+header {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    border-bottom:1px solid #23685a;
+    padding-bottom:20px;
+    flex-wrap:wrap;
+}
+header img {width:70px;height:70px}
+h1 {color:#38efbd}
+a {
+    color:#38efbd;
+    border:1px solid #23685a;
+    padding:10px 16px;
+    border-radius:8px;
+    text-decoration:none;
+}
+header a {margin-inline-start:auto}
+.info {color:#d4b260}
+.ledger {
+    overflow-x:auto;
+    border:1px solid #23685a;
+    border-radius:12px;
+    background:#082824;
+}
+table {width:100%;border-collapse:collapse}
+th,td {
+    padding:15px;
+    text-align:right;
+    border-bottom:1px solid #16493e;
+    overflow-wrap:anywhere;
+}
+th {color:#38efbd;background:#103b32}
+tr:hover {background:#12463b}
+
+.user-form {
+    display:flex;gap:12px;flex-wrap:wrap;
+    padding:20px;margin:20px 0;
+    border:1px solid #23685a;border-radius:12px;
+}
+input,button {
+    padding:10px 16px;border-radius:8px;
+    border:1px solid #23685a;font:inherit;
+}
+input {
+    background:#061c19;color:#e5fff8;
+    min-width:180px;
+}
+button {
+    background:#38efbd;color:#082824;
+    cursor:pointer;font-weight:bold;
+}
+.disable {
+    background:#392327;color:#ffaaaa;
+}
+.notice {
+    padding:14px;border:1px solid #23685a;
+    border-radius:8px;color:#d4b260;
+}
+</style>
+
+</head>
+<body>
+<main>
+<header>
+    <img src="/static/rasd-logo.svg" alt="رصد">
+    <div>
+        <h1>رصد | RASD</h1>
+        <h2>إدارة المستخدمين</h2>
+    </div>
+    <a href="/rasd">العودة إلى لوحة التحكم</a>
+</header>
+
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<p class="notice" role="status">{{ message }}</p>
+{% endfor %}
+
+<h3>إنشاء حساب محلل</h3>
+<form class="user-form" autocomplete="off" method="post" action="/admin/users/create">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input name="username" autocomplete="off" minlength="3" maxlength="64"
+           placeholder="اسم المستخدم" aria-label="اسم المستخدم"
+           dir="ltr" required>
+    <button type="submit">إنشاء الحساب</button>
+</form>
+
+<p class="info">يحدد المستخدم كلمة مروره باستخدام رمز الاستعادة.</p>
+<h3>الحسابات المسجلة</h3>
+
+<div class="ledger">
+<table>
+<thead>
+<tr>
+    <th>المستخدم</th>
+    <th>الصلاحية</th>
+    <th>الحالة</th>
+    <th>آخر دخول (UTC)</th>
+    <th>الإجراء</th>
+</tr>
+</thead>
+<tbody>
+{% for user in users %}
+<tr>
+    <td><bdi>{{ user.username }}</bdi></td>
+    <td>{{ 'مدير' if user.role == 'admin' else 'محلل' }}</td>
+    <td>{{ 'نشط' if user.active else 'معطل' }}</td>
+    <td><bdi>{{ user.last_login or '—' }}</bdi></td>
+    <td>
+    {% if user.role == 'analyst' %}
+    <form method="post" action="/admin/users/{{ user.id }}/status">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="active" value="{{ 0 if user.active else 1 }}">
+        <button class="{{ 'disable' if user.active else '' }}" type="submit">
+            {{ 'تعطيل' if user.active else 'تفعيل' }}
+        </button>
+    </form>
+    {% else %}
+        حساب محمي
+    {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</main>
+</body>
+</html>

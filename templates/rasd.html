@@ -9,6 +9,10 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='rasd.css') }}">
 </head>
 <body>
+{% if session.pop('welcome', False) %}
+{% include 'splash.html' %}
+{% endif %}
+
 <aside>
   <div class="brand">
     <img src="{{ url_for('static', filename='rasd-logo.svg') }}" alt="" width="48" height="56">
@@ -24,6 +28,66 @@
     <button id="reload" data-t="reload"></button>
     <button id="lang"></button>
   </header>
+{% if g.user %}
+<div id="rasd-account">
+ <div class="account-info">
+  <span>●</span>
+  <strong>{{ g.user.username }}</strong>
+  <span class="account-role">
+   {{ 'Administrator' if g.user.role == 'admin' else g.user.role }}
+  </span>
+ </div>
+
+{% if g.user.role == 'admin' %}
+<a id="rasd-audit-link" href="/admin/audit"
+   style="color:#d4b260;border:1px solid #23685a;
+   border-radius:8px;padding:8px 12px;text-decoration:none">
+    Audit Log | سجل التدقيق
+</a>
+<a id="rasd-users-link" href="/admin/users"
+   style="color:#38efbd;border:1px solid #23685a;
+   border-radius:8px;padding:8px 12px;text-decoration:none">
+   Users | إدارة المستخدمين
+</a>
+
+{% endif %}
+<form method="post" action="/logout">
+  <input type="hidden" name="csrf_token"
+         value="{{ session.get('csrf', '') }}">
+  <button type="submit">Logout | خروج</button>
+ </form>
+</div>
+<style>
+#rasd-account {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:10px;
+ padding:10px 14px;
+ margin-bottom:14px;
+ border:1px solid #23685a;
+ border-radius:10px;
+ background:#082824;
+}
+.account-info {
+ display:flex;
+ align-items:center;
+ gap:12px;
+ color:#38efbd;
+}
+.account-role {
+ color:#d4b260;
+ font-size:12px;
+}
+#rasd-account form {margin:0}
+#rasd-account button {color:#ffaaaa}
+@media print {
+ #rasd-account {display:none}
+}
+</style>
+{% endif %}
+
   <div id="notice" role="status"></div>
   <main id="view" tabindex="-1"></main>
 </div>

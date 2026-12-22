@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رصد | سجل التدقيق الأمني</title>
+<style>
+* {box-sizing:border-box}
+body {
+    margin:0;
+    padding:24px;
+    font-family:Tahoma,Arial,sans-serif;
+    background:linear-gradient(135deg,#082824,#06131a);
+    color:#e5fff8;
+    min-height:100vh;
+}
+main {max-width:1200px;margin:auto}
+header {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    border-bottom:1px solid #23685a;
+    padding-bottom:20px;
+    flex-wrap:wrap;
+}
+header img {width:70px;height:70px}
+h1 {color:#38efbd}
+a {
+    color:#38efbd;
+    border:1px solid #23685a;
+    padding:10px 16px;
+    border-radius:8px;
+    text-decoration:none;
+}
+header a {margin-inline-start:auto}
+.info {color:#d4b260}
+.ledger {
+    overflow-x:auto;
+    border:1px solid #23685a;
+    border-radius:12px;
+    background:#082824;
+}
+table {width:100%;border-collapse:collapse}
+th,td {
+    padding:15px;
+    text-align:right;
+    border-bottom:1px solid #16493e;
+    overflow-wrap:anywhere;
+}
+th {color:#38efbd;background:#103b32}
+tr:hover {background:#12463b}
+</style>
+</head>
+<body>
+<main>
+<header>
+    <img src="/static/rasd-logo.svg" alt="رصد">
+    <div>
+        <h1>رصد | RASD</h1>
+        <h2>سجل التدقيق الأمني</h2>
+    </div>
+    <a href="/rasd">العودة إلى لوحة التحكم</a>
+</header>
+<p class="info">آخر 100 عملية مسجلة | التوقيت UTC</p>
+<div class="ledger">
+<table>
+<thead>
+<tr>
+    <th>المستخدم</th>
+    <th>العملية</th>
+    <th>عنوان IP</th>
+    <th>التاريخ والوقت</th>
+</tr>
+</thead>
+<tbody>
+{% for event in events %}
+<tr>
+    <td><bdi>{{ event.username }}</bdi></td>
+    <td><bdi>{{ event.action }}</bdi></td>
+    <td><bdi>{{ event.ip_address or '—' }}</bdi></td>
+    <td><bdi>{{ event.timestamp }}</bdi></td>
+</tr>
+{% else %}
+<tr><td colspan="4">لا توجد عمليات مسجلة</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<style>
+#rasd-splash {
+ position:fixed;
+ inset:0;
+ z-index:999999;
+ display:grid;
+ place-items:center;
+ background:radial-gradient(circle,#064c40,#021317 70%);
+ animation:rsExit .6s ease 2.4s forwards;
+}
+.rs-content {
+ text-align:center;
+ font-family:Tahoma,Arial,sans-serif;
+ color:white;
+}
+.rs-logo {
+ width:170px;
+ height:170px;
+ margin:auto;
+ position:relative;
+ display:grid;
+ place-items:center;
+}
+.rs-logo img {
+ width:100px;
+ height:100px;
+ object-fit:contain;
+ filter:drop-shadow(0 0 22px #00ffbb);
+ animation:rsAppear .5s ease both;
+}
+.rs-logo::before,.rs-logo::after {
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:50%;
+ border:1px solid #27ffbd33;
+ border-top:2px solid #27ffbd;
+ border-bottom:2px solid #27ffbd;
+ animation:rsRotate 3s linear infinite;
+}
+.rs-logo::after {
+ inset:12px;
+ border:1px dashed #d9ba68;
+ animation-direction:reverse;
+ animation-duration:6s;
+}
+.rs-title {
+ font-size:44px;
+ font-weight:bold;
+ margin-top:22px;
+ animation:rsAppear .4s ease .3s both;
+}
+.rs-english {
+ color:#42efbc;
+ letter-spacing:10px;
+ font-size:20px;
+ margin-top:10px;
+ animation:rsAppear .4s ease .4s both;
+}
+.rs-gold {
+ height:2px;
+ width:210px;
+ margin:22px auto;
+ background:linear-gradient(90deg,transparent,#dfbf72,transparent);
+ animation:rsAppear .4s ease .5s both;
+}
+.rs-description {
+ color:#c5e3da;
+ font-size:15px;
+ animation:rsAppear .4s ease .6s both;
+}
+@keyframes rsRotate {
+ to {transform:rotate(360deg)}
+}
+@keyframes rsAppear {
+ from {opacity:0;transform:scale(.8)}
+ to {opacity:1;transform:scale(1)}
+}
+@keyframes rsExit {
+ to {opacity:0;visibility:hidden;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce) {
+ #rasd-splash {display:none}
+}
+</style>
+
+<div id="rasd-splash" aria-hidden="true">
+ <div class="rs-content">
+  <div class="rs-logo">
+   <img src="/static/rasd-logo.svg" alt="">
+  </div>
+  <div class="rs-title">رصد</div>
+  <div class="rs-english" dir="ltr">RASD</div>
+  <div class="rs-gold"></div>
+  <div class="rs-description">
+   منصة الدفاع السيبراني المؤسسي
+  </div>
+ </div>
+</div>
+
+<script>
+setTimeout(function(){
+ document.getElementById("rasd-splash")?.remove();
+},3000);
+</script>

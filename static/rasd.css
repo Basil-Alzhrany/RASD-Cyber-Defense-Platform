@@ -89,3 +89,21 @@ table .tag {
         overflow: auto;
     }
 }
+
+/* RASD Brand Refinement */
+aside .brand {
+ padding: 8px 6px 14px;
+ gap: 12px;
+ align-items: center;
+}
+
+aside .brand img {
+ width: 52px;
+ height: 60px;
+ object-fit: contain;
+ flex-shrink: 0;
+}
+
+aside .brand small {
+ line-height: 1.5;
+}
