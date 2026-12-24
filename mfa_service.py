@@ -42,3 +42,40 @@ def matching_step(secret, code):
         return now // totp.interval
 
     return None
+
+
+def is_mfa_enabled(conn, user_id):
+    row = conn.execute(
+        "SELECT enabled FROM user_mfa WHERE user_id = ?",
+        (user_id,)
+    ).fetchone()
+    return bool(row and row[0] == 1)
+
+
+def verify_and_consume_otp(conn, user_id, code):
+    row = conn.execute(
+        """SELECT secret_encrypted, last_used_step
+           FROM user_mfa
+           WHERE user_id = ? AND enabled = 1""",
+        (user_id,)
+    ).fetchone()
+
+    if not row:
+        return False
+
+    secret = decrypt_secret(row[0])
+    step = matching_step(secret, code)
+
+    if step is None or step <= row[1]:
+        return False
+
+    result = conn.execute(
+        """UPDATE user_mfa
+           SET last_used_step = ?
+           WHERE user_id = ?
+           AND enabled = 1
+           AND last_used_step < ?""",
+        (step, user_id, step)
+    )
+
+    return result.rowcount == 1
