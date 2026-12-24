@@ -40,6 +40,18 @@ def initialize():
             expires_at INTEGER NOT NULL,
             FOREIGN KEY(user_id) REFERENCES users(id)
         );
+        CREATE TABLE IF NOT EXISTS user_mfa (
+            user_id INTEGER PRIMARY KEY,
+            secret_encrypted BLOB NOT NULL,
+            enabled INTEGER NOT NULL DEFAULT 0
+                CHECK(enabled IN (0,1)),
+            last_used_step INTEGER NOT NULL DEFAULT -1,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            enabled_at TEXT,
+            FOREIGN KEY(user_id) REFERENCES users(id)
+                ON DELETE CASCADE
+        );
+
         CREATE TABLE IF NOT EXISTS audit_log (
             id INTEGER PRIMARY KEY,
             username TEXT,
