@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as tmp:
     with sqlite3.connect(auth_service.DB) as src:
         with sqlite3.connect(db) as dst:
             for table in ("users", "audit_log", "login_limits",
-                          "password_reset_tokens"):
+                          "password_reset_tokens", "user_mfa"):
                 dst.execute(src.execute(
                     "SELECT sql FROM sqlite_master WHERE name=?",
                     (table,)
