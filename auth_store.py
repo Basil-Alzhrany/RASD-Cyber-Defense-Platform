@@ -73,6 +73,38 @@ def initialize():
 
     os.chmod(DB, 0o600)
 
+    from cryptography.fernet import Fernet
+
+    key_file = ROOT / "mfa.key"
+
+    with closing(sqlite3.connect(DB)) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+
+        if not key_file.exists():
+            existing = conn.execute(
+                "SELECT 1 FROM user_mfa LIMIT 1"
+            ).fetchone()
+
+            if existing:
+                raise RuntimeError(
+                    "MFA key missing: restore original key"
+                )
+
+            fd = os.open(
+                key_file,
+                os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+                0o600
+            )
+
+            with os.fdopen(fd, "wb") as f:
+                f.write(Fernet.generate_key())
+                f.flush()
+                os.fsync(f.fileno())
+
+        key_file.chmod(0o600)
+        Fernet(key_file.read_bytes())
+        conn.commit()
+
 if __name__ == "__main__":
     initialize()
     print("Database:", DB)
