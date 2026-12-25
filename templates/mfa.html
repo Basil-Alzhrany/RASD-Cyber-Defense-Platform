@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رصد | المصادقة الثنائية</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:grid;
+ place-items:center;
+ font-family:Tahoma,Arial,sans-serif;
+ background:radial-gradient(ellipse at top,#06483b,#020e13 75%);
+ color:#fff;
+ padding:20px;
+}
+.card{
+ width:min(420px,100%);
+ padding:40px;
+ background:#061e20;
+ border:1px solid #18765f;
+ border-radius:22px;
+ box-shadow:0 20px 70px #0007;
+}
+.brand{text-align:center}
+.brand img{width:85px;height:85px}
+h1{font-size:30px;margin:12px 0;color:#35efbd}
+.subtitle{color:#b3ccc5;font-size:13px}
+.line{
+ height:2px;
+ background:linear-gradient(90deg,transparent,#d4b260,transparent);
+ margin:26px 0;
+}
+h2{text-align:center;font-size:21px}
+label{
+ display:block;
+ margin:18px 0 8px;
+ font-size:14px;
+}
+input{
+ width:100%;
+ padding:14px;
+ background:#031417;
+ color:#fff;
+ border:1px solid #30685e;
+ border-radius:9px;
+ font-size:16px;
+ direction:ltr;
+}
+input:focus{
+ outline:2px solid #26dfac;
+}
+button{
+ width:100%;
+ margin-top:24px;
+ padding:14px;
+ background:#26dfac;
+ color:#022c24;
+ border:0;
+ border-radius:9px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#62f5ce}
+.error{
+ background:#421b21;
+ border:1px solid #fa6767;
+ padding:12px;
+ border-radius:8px;
+ color:#ffbaba;
+ text-align:center;
+}
+footer{
+ text-align:center;
+ font-size:12px;
+ color:#d4b260;
+ margin-top:25px;
+}
+
+.recover {
+ display:block;
+ text-align:center;
+ margin-top:18px;
+ color:#d4b260;
+ font-size:14px;
+}
+.notice {
+ color:#b3ccc5;
+ font-size:13px;
+ line-height:1.6;
+ text-align:center;
+}
+.success {
+ color:#35efbd;
+ text-align:center;
+}
+@media(max-height:760px){
+ .card{padding:22px}
+ .brand img{width:64px;height:64px}
+ .line{margin:14px 0}
+ label{margin-top:12px}
+}
+</style>
+
+<style>
+.qr{
+ display:block;
+ width:200px;
+ max-width:100%;
+ margin:20px auto;
+ padding:10px;
+ background:#fff;
+ border-radius:12px;
+}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="brand">
+<img src="/static/rasd-logo.svg" alt="RASD">
+<h1>رصد | RASD</h1>
+<div class="subtitle">منصة الدفاع السيبراني المؤسسي</div>
+</div>
+<div class="line"></div>
+<h2>المصادقة الثنائية (MFA)</h2>
+
+{% if enabled %}
+<p class="success">المصادقة الثنائية مفعلة بنجاح</p>
+<p class="notice">حسابك محمي برمز تحقق إضافي.</p>
+{% else %}
+
+<p class="notice">
+أضف طبقة حماية إضافية لحسابك.
+</p>
+
+<form method="post" action="/security/mfa/setup">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label for="password">كلمة المرور الحالية</label>
+<input id="password" name="password"
+ type="password" autocomplete="current-password" required>
+<button type="submit">إنشاء رمز التفعيل</button>
+</form>
+
+{% if pending %}
+<div class="line"></div>
+<p class="notice">
+امسح الرمز باستخدام Google Authenticator
+أو Microsoft Authenticator.
+</p>
+
+<img class="qr" src="/security/mfa/qr" alt="MFA QR">
+
+<form method="post" action="/security/mfa/confirm">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label for="otp">رمز التحقق</label>
+<input id="otp" name="otp" type="text"
+ inputmode="numeric" autocomplete="one-time-code"
+ maxlength="6" pattern="[0-9]{6}" required>
+<button type="submit">تأكيد وتفعيل الحماية</button>
+</form>
+{% endif %}
+
+{% endif %}
+
+<a class="recover" href="/rasd">العودة إلى لوحة التحكم</a>
+<footer>رصد | أمن الهوية والوصول</footer>
+</main>
+</body>
+</html>

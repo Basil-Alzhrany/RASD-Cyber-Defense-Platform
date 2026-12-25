@@ -51,6 +51,11 @@
 </a>
 
 {% endif %}
+<a id="rasd-mfa-link" href="/security/mfa"
+   style="color:#38efbd;border:1px solid #23685a;
+   border-radius:8px;padding:8px 12px;text-decoration:none">
+   MFA | أمان الحساب
+</a>
 <form method="post" action="/logout">
   <input type="hidden" name="csrf_token"
          value="{{ session.get('csrf', '') }}">

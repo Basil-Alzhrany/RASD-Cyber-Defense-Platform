@@ -78,6 +78,8 @@ def rasd_dashboard():
     return render_template("rasd.html")
 from auth_store import DB, ROOT, initialize
 from auth_service import authenticate, LoginThrottled
+from mfa_service import is_mfa_enabled, verify_and_consume_otp
+from mfa_service import generate_secret, encrypt_secret, decrypt_secret, generate_qr, confirm_mfa
 
 initialize()
 
@@ -173,7 +175,8 @@ def login():
 
         try:
             user = authenticate(
-                username, password, request.remote_addr
+                username, password, request.remote_addr,
+                request.form.get("otp", "")
             )
         except LoginThrottled as exc:
             minutes = max(1, (exc.retry_after + 59) // 60)
@@ -350,8 +353,9 @@ def admin_users():
 import re
 import secrets
 from flask import flash
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 from auth_service import audit
+from login_limits import check_wait, record_failure, clear_account
 
 
 @app.route("/admin/users/create", methods=["POST"])
@@ -441,4 +445,149 @@ def users_page():
         "users.html",
         users=read_users(),
         csrf_token=csrf_token()
+    )
+
+
+@app.get("/security/mfa")
+def mfa_settings():
+    with closing(sqlite3.connect(DB)) as conn:
+        enabled = is_mfa_enabled(conn, g.user["id"])
+        pending = conn.execute(
+            "SELECT 1 FROM user_mfa WHERE user_id=? AND enabled=0",
+            (g.user["id"],)
+        ).fetchone() is not None
+
+    return render_template(
+        "mfa.html",
+        enabled=enabled,
+        pending=pending,
+        csrf_token=csrf_token()
+    )
+
+
+@app.post("/security/mfa/setup")
+def mfa_setup():
+    uid = g.user["id"]
+
+    with closing(sqlite3.connect(DB, timeout=10)) as conn:
+        with conn:
+            conn.execute("BEGIN IMMEDIATE")
+
+            if is_mfa_enabled(conn, uid):
+                abort(409)
+
+            username, ip = mfa_limit_identity()
+            now = int(time())
+
+            wait = check_wait(conn, username, ip, now)
+            if wait:
+                return "Too many attempts", 429, {
+                    "Retry-After": str(wait)
+                }
+
+            row = conn.execute(
+                "SELECT password_hash FROM users WHERE id=? AND active=1",
+                (uid,)
+            ).fetchone()
+
+            password = request.form.get("password", "")
+
+            if not row or not check_password_hash(row[0], password):
+                wait, _ = record_failure(conn, username, ip, now)
+                audit(conn, g.user["username"],
+                      "MFA_SETUP_FAILED", request.remote_addr)
+                conn.commit()
+
+                if wait:
+                    return "Too many attempts", 429, {
+                        "Retry-After": str(wait)
+                    }
+
+                abort(403)
+
+            secret = generate_secret()
+
+            conn.execute(
+                """INSERT INTO user_mfa
+                   (user_id, secret_encrypted, enabled)
+                   VALUES (?, ?, 0)
+                   ON CONFLICT(user_id) DO UPDATE SET
+                   secret_encrypted=excluded.secret_encrypted,
+                   last_used_step=-1
+                   WHERE user_mfa.enabled=0""",
+                (uid, encrypt_secret(secret))
+            )
+
+    return redirect("/security/mfa", code=303)
+
+
+@app.get("/security/mfa/qr")
+def mfa_qr():
+    with closing(sqlite3.connect(DB)) as conn:
+        row = conn.execute(
+            """SELECT secret_encrypted
+               FROM user_mfa
+               WHERE user_id=? AND enabled=0""",
+            (g.user["id"],)
+        ).fetchone()
+
+    if not row:
+        abort(404)
+
+    secret = decrypt_secret(row[0])
+    image = generate_qr(g.user["username"], secret)
+
+    return app.response_class(
+        image,
+        mimetype="image/png",
+        headers={"Cache-Control": "no-store"}
+    )
+
+
+@app.post("/security/mfa/confirm")
+def mfa_confirm():
+    uid = g.user["id"]
+    code = request.form.get("otp", "").strip()
+
+    with closing(sqlite3.connect(DB, timeout=10)) as conn:
+        with conn:
+            conn.execute("BEGIN IMMEDIATE")
+
+            username, ip = mfa_limit_identity()
+            now = int(time())
+
+            wait = check_wait(conn, username, ip, now)
+            if wait:
+                return "Too many attempts", 429, {
+                    "Retry-After": str(wait)
+                }
+
+            if not confirm_mfa(conn, uid, code):
+                wait, delay = record_failure(
+                    conn, username, ip, now
+                )
+                audit(conn, g.user["username"],
+                      "MFA_CONFIRM_FAILED", request.remote_addr)
+                conn.commit()
+
+                if wait:
+                    return "Too many attempts", 429, {
+                        "Retry-After": str(wait)
+                    }
+
+                abort(400)
+
+            clear_account(conn, username)
+
+            audit(conn, g.user["username"],
+                  "MFA_ENABLED", request.remote_addr)
+
+    session.clear()
+    return redirect("/login", code=303)
+
+
+def mfa_limit_identity():
+    return (
+        "mfa:" + str(g.user["id"]),
+        "mfa:" + str(request.remote_addr)
     )

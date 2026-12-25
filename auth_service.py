@@ -1,3 +1,4 @@
+from mfa_service import is_mfa_enabled, verify_and_consume_otp
 import sqlite3
 import secrets
 import time
@@ -23,7 +24,7 @@ def audit(conn, username, action, ip):
         (username, action, ip)
     )
 
-def authenticate(username, password, ip_address):
+def authenticate(username, password, ip_address, otp=""):
     username = username.strip()[:100]
 
     with closing(sqlite3.connect(DB, timeout=10)) as conn:
@@ -45,6 +46,10 @@ def authenticate(username, password, ip_address):
 
         stored = user["password_hash"] if user else DUMMY_HASH
         valid = check_password_hash(stored, password)
+
+        if user and valid and user["active"]:
+            if is_mfa_enabled(conn, user["id"]):
+                valid = verify_and_consume_otp(conn, user["id"], otp)
 
         if not user or not valid or not user["active"]:
             wait, delay = record_failure(

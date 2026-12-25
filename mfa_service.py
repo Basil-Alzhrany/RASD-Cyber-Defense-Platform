@@ -79,3 +79,43 @@ def verify_and_consume_otp(conn, user_id, code):
     )
 
     return result.rowcount == 1
+
+
+def confirm_mfa(conn, user_id, code):
+    row = conn.execute(
+        """SELECT secret_encrypted FROM user_mfa
+           WHERE user_id = ? AND enabled = 0""",
+        (user_id,)
+    ).fetchone()
+
+    if not row:
+        return False
+
+    secret = decrypt_secret(row[0])
+    step = matching_step(secret, code)
+
+    if step is None:
+        return False
+
+    result = conn.execute(
+        """UPDATE user_mfa
+           SET enabled = 1,
+               last_used_step = ?,
+               enabled_at = CURRENT_TIMESTAMP
+           WHERE user_id = ?
+           AND enabled = 0
+           AND secret_encrypted = ?""",
+        (step, user_id, row[0])
+    )
+
+    if result.rowcount != 1:
+        return False
+
+    conn.execute(
+        """UPDATE users
+           SET auth_version = auth_version + 1
+           WHERE id = ?""",
+        (user_id,)
+    )
+
+    return True
