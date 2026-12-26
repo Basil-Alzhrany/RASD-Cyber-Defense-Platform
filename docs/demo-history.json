@@ -1,0 +1,209 @@
+{
+  "status": "ready",
+  "mode": "history",
+  "dataset": "SYNTHETIC-RASD-LAB",
+  "summary": {
+    "ids_alerts": 8,
+    "firewall_records": 7,
+    "total_events": 10,
+    "total_incidents": 4,
+    "matched_events": 5,
+    "unconfirmed_events": 3,
+    "firewall_only_events": 2
+  },
+  "parse_errors": {
+    "ids": 0,
+    "firewall": 0
+  },
+  "collected_at": "2026-12-26T12:16:40+00:00",
+  "window_start": "2026-12-26T12:04:00+00:00",
+  "incidents": [
+    {
+      "incident_id": "DEMO-001",
+      "source": "192.168.20.10",
+      "destination": "192.168.40.101",
+      "source_zone": "Branch 1",
+      "destination_zone": "DMZ",
+      "target_service": "HR",
+      "protocol": "TCP",
+      "destination_port": 443,
+      "first_seen": "2026-12-26T12:04:00+00:00",
+      "last_seen": "2026-12-26T12:04:40+00:00",
+      "total_events": 3,
+      "matched": 2,
+      "unconfirmed": 1,
+      "firewall_only": 0,
+      "status": "CORRELATED",
+      "recommendation": "Review simulated security evidence.",
+      "events": [
+        {
+          "time": "2026-12-26T12:04:00+00:00",
+          "status": "DETECTED_AND_BLOCKED",
+          "ids": {
+            "signature": "Synthetic IDS alert"
+          },
+          "firewall": {
+            "reason": "FW-BLOCK",
+            "action": "DROP"
+          },
+          "difference_ms": 50
+        },
+        {
+          "time": "2026-12-26T12:04:20+00:00",
+          "status": "DETECTED_AND_BLOCKED",
+          "ids": {
+            "signature": "Synthetic IDS alert"
+          },
+          "firewall": {
+            "reason": "FW-BLOCK",
+            "action": "DROP"
+          },
+          "difference_ms": 50
+        },
+        {
+          "time": "2026-12-26T12:04:40+00:00",
+          "status": "DETECTED_UNCONFIRMED",
+          "ids": {
+            "signature": "Synthetic IDS alert"
+          },
+          "firewall": null,
+          "difference_ms": null
+        }
+      ]
+    },
+    {
+      "incident_id": "DEMO-002",
+      "source": "192.168.10.20",
+      "destination": "192.168.40.100",
+      "source_zone": "HQ",
+      "destination_zone": "DMZ",
+      "target_service": "Corporate",
+      "protocol": "TCP",
+      "destination_port": 443,
+      "first_seen": "2026-12-26T12:08:00+00:00",
+      "last_seen": "2026-12-26T12:08:20+00:00",
+      "total_events": 2,
+      "matched": 0,
+      "unconfirmed": 2,
+      "firewall_only": 0,
+      "status": "DETECTED_UNCONFIRMED",
+      "recommendation": "Review simulated security evidence.",
+      "events": [
+        {
+          "time": "2026-12-26T12:08:00+00:00",
+          "status": "DETECTED_UNCONFIRMED",
+          "ids": {
+            "signature": "Synthetic IDS alert"
+          },
+          "firewall": null,
+          "difference_ms": null
+        },
+        {
+          "time": "2026-12-26T12:08:20+00:00",
+          "status": "DETECTED_UNCONFIRMED",
+          "ids": {
+            "signature": "Synthetic IDS alert"
+          },
+          "firewall": null,
+          "difference_ms": null
+        }
+      ]
+    },
+    {
+      "incident_id": "DEMO-003",
+      "source": "192.168.30.10",
+      "destination": "192.168.10.20",
+      "source_zone": "Branch 2",
+      "destination_zone": "HQ",
+      "target_service": "HTTPS",
+      "protocol": "TCP",
+      "destination_port": 443,
+      "first_seen": "2026-12-26T12:12:00+00:00",
+      "last_seen": "2026-12-26T12:12:20+00:00",
+      "total_events": 2,
+      "matched": 0,
+      "unconfirmed": 0,
+      "firewall_only": 2,
+      "status": "FIREWALL_ONLY",
+      "recommendation": "Review simulated security evidence.",
+      "events": [
+        {
+          "time": "2026-12-26T12:12:00+00:00",
+          "status": "FIREWALL_ONLY",
+          "ids": null,
+          "firewall": {
+            "reason": "FW-BLOCK",
+            "action": "DROP"
+          },
+          "difference_ms": null
+        },
+        {
+          "time": "2026-12-26T12:12:20+00:00",
+          "status": "FIREWALL_ONLY",
+          "ids": null,
+          "firewall": {
+            "reason": "FW-BLOCK",
+            "action": "DROP"
+          },
+          "difference_ms": null
+        }
+      ]
+    },
+    {
+      "incident_id": "DEMO-004",
+      "source": "192.168.30.15",
+      "destination": "192.168.40.102",
+      "source_zone": "Branch 2",
+      "destination_zone": "DMZ",
+      "target_service": "Finance",
+      "protocol": "TCP",
+      "destination_port": 443,
+      "first_seen": "2026-12-26T12:16:00+00:00",
+      "last_seen": "2026-12-26T12:16:40+00:00",
+      "total_events": 3,
+      "matched": 3,
+      "unconfirmed": 0,
+      "firewall_only": 0,
+      "status": "CORRELATED",
+      "recommendation": "Review simulated security evidence.",
+      "events": [
+        {
+          "time": "2026-12-26T12:16:00+00:00",
+          "status": "DETECTED_AND_BLOCKED",
+          "ids": {
+            "signature": "Synthetic IDS alert"
+          },
+          "firewall": {
+            "reason": "FW-BLOCK",
+            "action": "DROP"
+          },
+          "difference_ms": 50
+        },
+        {
+          "time": "2026-12-26T12:16:20+00:00",
+          "status": "DETECTED_AND_BLOCKED",
+          "ids": {
+            "signature": "Synthetic IDS alert"
+          },
+          "firewall": {
+            "reason": "FW-BLOCK",
+            "action": "DROP"
+          },
+          "difference_ms": 50
+        },
+        {
+          "time": "2026-12-26T12:16:40+00:00",
+          "status": "DETECTED_AND_BLOCKED",
+          "ids": {
+            "signature": "Synthetic IDS alert"
+          },
+          "firewall": {
+            "reason": "FW-BLOCK",
+            "action": "DROP"
+          },
+          "difference_ms": 50
+        }
+      ]
+    }
+  ]
+}
