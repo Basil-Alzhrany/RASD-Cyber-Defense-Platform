@@ -468,5 +468,3 @@ window.addEventListener('hashchange', route);
 
 route();
 if (datasetMode === 'archive') load();
-
-
